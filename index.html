@@ -10,11 +10,41 @@
 </head>
 <body>
 
+
+    <!-- Cabecera, aquí se encuentra el título principal de la página y el boton de la barra lateral. 
+     El boton de la barra lateral tiene un clase btn (button), 'data-bs-toggle="offcanvas"' esto le indica a la página que aquí se va a abrir un menu lateral y el 'data-bs-target="#menuLateral"' para identificarlo luego.  -->
     <header>
-        <nav>
-            <h1 class="text-start bg-dark text-white p-3 m-0">Explora Salta</h1>
+        <nav class="d-flex align-items-center bg-dark text-white">
+            <button class="btn text-white ms-3 me-1" data-bs-toggle="offcanvas" data-bs-target="#menuLateral"><i class="bi bi-list fs-2"></i></button>
+            <h1 class="text-start p-3 m-0">Explora Salta</h1>
         </nav>
     </header>
+
+    <!-- Este div es para el menu lateral, este es el menu en sí. Lo identificamos con el id de hace rato y el offcanvas es convierte al div en un panel especial y el offcanvas-start es para indicar que el menu se ubique y salga desde la izquierda. -->
+    <div id="menuLateral" class="offcanvas offcanvas-start bg-dark text-white p-3">
+        
+        <div class="offcanvas-header"><h5 class="offcanvas-title">Navegación</h5>
+        
+            <button type="button" class="btn-close btn-close-white opacity-100 align-items-right" data-bs-dismiss="offcanvas"></button>
+        
+        </div>
+
+        <div class="offcanvas-body">
+            <ul class="list-unstyled mb-3">
+                <li class="mb-3">
+                    <a href="#lugares" class="text-white text-decoration-none fs-5" data-bs-dismiss="offcanvas">Lugares que revitalizan Salta</a>
+                </li>
+                <li class="mb-3">
+                    <a href="#actividades" class="text-white text-decoration-none fs-5" data-bs-dismiss="offcanvas">¿Qué hacer en Salta?</a>
+                </li>
+                <li class="mb-3">
+                    <a href="#redes" class="text-white text-decoration-none fs-5" data-bs-dismiss="offcanvas">Redes sociales</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
     <div class="w-100 mx-auto">
 
         <div id="miCarrusel" class="carousel slide carousel-dark" data-bs-ride="carousel">
@@ -44,13 +74,19 @@
 
         </div>
 
-        <main class="container mt-4">
+        <!-- Parte con el título: "Lugares que revitlizan nuestra cultura" y los columnas con la información, sobre los 3 lugares para visitar.  -->
 
-            <h1 class="text-center">Lugares que revitalizan nuestra cultura salteña</h1>
+        <!-- Este "main" divide la pantalla en 3 columnas, se puede dividir hasta 12 en Boostrap entonces al poner mt-4 hace 3x4=12 y quedan 3 columnas. -->
+        <main id="lugares" class="container mt-4">
 
+            <h1 class="text-center">Lugares que revitalizan Salta</h1>
+
+            <!-- Esta es una fila, aquí van ubicadas las 3 columnas. -->
             <div class="row">
-                
+            
+                <!-- Aca el "col" indica que a la fila que esta es una columna, "md" es el tamaño que va a tener en pantallas grandes: medium y "p" es de padding, es decir el espacio que hay alrededor de este, en este caso 3. --> 
                 <div class="col-md-4 p-3">
+                    
 
                     <h3 class="border-bottom border-dark border-2 pb-2">Cabildo de la 9 de Julio</h3>
 
@@ -74,6 +110,44 @@
 
                 </div>
             </div>
+
+            <h1 id="actividades" class="text-center">¿Qué hacer en Salta?</h1>
+
+            <div class="row">
+
+                <div class="col-md-4 p-3">
+
+                    <!-- Aca  -->
+                    <h3 class="border-bottom border-dark border-2 pb-2">Actividades en el agua</h3>
+
+                    <img class="img-fluid rounded shadow w-100 img-destino" src="/imagenes/actividadagua.png" alt="Personas en un río.">
+
+                    <p class="p-3">Sumergite en la aventura. Disfrutá del rafting en las aguas bravas del Río Juramento. Una experiencia llena de adrenalina, rodeado de paredones de roca y paisajes increíbles.</p>
+
+                </div>
+
+                <div class="col-md-4 p-3">
+
+                    <h3 class="border-bottom border-dark border-2 pb-2">Áreas Naturales Protegidas</h3>
+
+                    <img class="img-fluid w-100 shadow rounded img-destino" src="/imagenes/areasnaturales.png" alt="Paisaje de cerros camino a Cafayate.">
+
+                    <p class="p-3">Caminá entre formaciones rojizas que parecen de otro planeta. La Quebrada de las Conchas y nuestros Valles Calchaquíes te esperan con su inmensidad y colores únicos.</p>
+
+                </div>
+
+                <div class="col-md-4 p-3">
+
+                    <h3 class="border-bottom border-dark border-2 pb-2">Astronomía</h3>
+
+                    <img class="img-fluid w-100 shadow rounded img-destino" src="/imagenes/astronomia.png" alt="Vista de la noche estrellada.">
+
+                    <p class="p-3">Tocá las estrellas con las manos. Gracias a la pureza de nuestro aire y la altitud, Salta ofrece uno de los cielos nocturnos más limpios del mundo para el turismo astronómico.</p>
+
+                </div>
+
+            </div>
+
             <div>
                 <p>Fuente: <a href="https://visitsalta.ar/category/ciudad-de-salta-y-destinos-cercanos/" target="_blank">Ciudad de Salta y destinos cercanos</a>
                 </p>
@@ -83,13 +157,13 @@
 
     </div>    
 
-    <footer class="mt-5 bg-dark text-white py-4">
+    <footer id="redes" class="mt-5 bg-dark text-white py-4">
         <ul class="list-unstyled d-flex justify-content-center align-items-center m-0 gap-5">
             <li>
-                <a href="#"><p><i class="bi bi-whatsapp m-2"></i>WhatsApp</p></a>
+                <a href="https://www.instagram.com/", target="_blank"><p><i class="bi bi-instagram m-2"></i>Instagram</p></a>
             </li>
             <li>
-                <a href="#"><p><i class="bi bi-facebook m-2"></i>Facebook</p></a>
+                <a href="https://www.facebook.com/", target="_blank"><p><i class="bi bi-facebook m-2"></i>Facebook</p></a>
             </li>                
         </ul>
     </footer>
